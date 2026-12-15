@@ -59,11 +59,8 @@ CREATE POLICY "Allow public registration submissions" ON public.registrations
     TO anon
     WITH CHECK (true);
 
--- Create RLS policy to allow authenticated users to view registrations
-CREATE POLICY "Allow authenticated users to view registrations" ON public.registrations
-    FOR SELECT 
-    TO authenticated
-    USING (true);
+-- Applications are private: read them from the Supabase dashboard or with the service key
+REVOKE SELECT, UPDATE, DELETE, TRUNCATE ON public.registrations FROM PUBLIC, anon, authenticated;
 
 -- Create RLS policy to allow service role full access
 CREATE POLICY "Allow service role full access" ON public.registrations
@@ -223,5 +220,6 @@ BEGIN
 END;
 $$;
 
--- Grant execute permission for stats function to authenticated users only
-GRANT EXECUTE ON FUNCTION public.get_registration_stats TO authenticated;
+-- Keep the stats function for the project team only
+REVOKE EXECUTE ON FUNCTION public.get_registration_stats() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.get_registration_stats() TO service_role;

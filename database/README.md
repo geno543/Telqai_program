@@ -20,7 +20,7 @@ The script will create:
 - **Indexes** for better query performance on email and created_at columns
 - **Row Level Security (RLS)** policies:
   - Anonymous users can INSERT (submit forms)
-  - Authenticated users can SELECT and UPDATE (admin access)
+  - Nobody can read or change applications through the public API
 - **Automatic timestamp updates** via triggers
 - **Data validation** with CHECK constraints
 - **Documentation** via column comments
@@ -54,7 +54,8 @@ The script will create:
 The table uses Row Level Security (RLS) with these policies:
 
 - **Public form submissions**: Anonymous users can insert new registrations
-- **Admin access**: Authenticated users can view and update all registrations
+- **Admin access**: only from the Supabase dashboard, or with the service key. A signed-in user gets no access
+- **Databases set up before December 2026**: run `restrict_registrations_access.sql` once, because the old setup let any signed-in user read every application
 - **Data validation**: CHECK constraints ensure data integrity
 
 ### 5. Viewing Registrations
