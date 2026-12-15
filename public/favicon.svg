@@ -1,10 +1,1 @@
-<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="64" height="64" rx="12" fill="url(#gradient)"/>
-  <text x="32" y="42" font-family="Arial, sans-serif" font-size="32" font-weight="bold" text-anchor="middle" fill="white">T</text>
-  <defs>
-    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#2978FF"/>
-      <stop offset="100%" style="stop-color:#A3D55F"/>
-    </linearGradient>
-  </defs>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 40 1240 1240"><path fill="#383892" d="M72 58H695L641 133H147V213H451V577L374 638V291H72ZM765 58H1033V133C1033 222 968 291 885 291H640C611 291 588 315 588 345V882L722 997V1260L374 1000V709L451 648V960L644 1105V1030L510 922V345C510 271 566 213 640 213H880C920 213 953 177 953 133H710ZM645 387L722 450V938L645 870Z"/><g fill="none" stroke="#12b9f4" stroke-width="44"><path d="M125 291V346M253 523V352H307V806M668 399H788"/><circle cx="125" cy="385" r="40"/><circle cx="305" cy="846" r="40"/><circle cx="827" cy="399" r="40"/></g></svg>

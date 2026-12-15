@@ -1,59 +1,30 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { lazy, Suspense } from 'react';
-import Navigation from './components/Navigation'
-import Hero from './components/Hero'
-import Footer from './components/Footer'
+import { lazy, Suspense, useEffect } from 'react'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Footer } from './components/Footer'
+import { Header } from './components/Header'
+import { c } from './content'
+import { Home } from './pages/Home'
 
-const About = lazy(() => import('./components/About'));
-const Curriculum = lazy(() => import('./components/Curriculum'));
-const Sponsors = lazy(() => import('./components/Sponsors'));
-const Contact = lazy(() => import('./components/Contact'));
-const JoinProgram = lazy(() => import('./components/JoinProgram'));
+const Join = lazy(() => import('./pages/Join'))
 
-const LoadingSpinner = () => (
-    <div className="flex items-center justify-center py-20">
-      <div className="animate-spin rounded-full h-10 w-10 border-2 border-white/10 border-t-cyan-500"></div>
-    </div>
-);
+export default function App() {
+  const { pathname, hash } = useLocation()
+  useEffect(() => { document.title = pathname === '/join' ? c.meta.join : c.meta.title }, [pathname])
+  useEffect(() => { if (!hash) scrollTo(0, 0) }, [pathname, hash])
 
-const HomePage = () => {
   return (
     <>
-      <Hero />
-      <Suspense fallback={<LoadingSpinner />}>
-        <About />
-      </Suspense>
-      <Suspense fallback={<LoadingSpinner />}>
-        <Curriculum />
-      </Suspense>
-      <Suspense fallback={<LoadingSpinner />}>
-        <Sponsors />
-      </Suspense>
-      <Suspense fallback={<LoadingSpinner />}>
-        <Contact />
-      </Suspense>
+      <Header />
+      <main id="content">
+        <Suspense fallback={<div className="waiting" />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/join" element={<Join />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
+      </main>
+      <Footer />
     </>
-  );
-};
-
-function App() {
-  return (
-    <Router>
-      <div className="min-h-screen bg-[#0a0718] text-white transition-colors duration-300">
-        <Navigation />
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/join" element={
-            <Suspense fallback={<LoadingSpinner />}>
-              <JoinProgram />
-            </Suspense>
-          } />
-          <Route path="*" element={<HomePage />} />
-        </Routes>
-        <Footer />
-      </div>
-    </Router>
   )
 }
-
-export default App
