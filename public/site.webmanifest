@@ -1,19 +1,19 @@
 {
-  "name": "Telqai - AI Automation Education",
+  "name": "Telqai",
   "short_name": "Telqai",
-  "description": "Empowering high school students in the Arab world with AI automation and no-code development skills",
+  "description": "A free live course in Arabic: n8n, AI agents and automation",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#130C36",
-  "theme_color": "#130C36",
+  "background_color": "#e6eef8",
+  "theme_color": "#e6eef8",
   "icons": [
     {
-      "src": "/logos/logo_icon.png",
+      "src": "/icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/logos/logo_icon.png",
+      "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
