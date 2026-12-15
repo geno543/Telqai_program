@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type SubmitEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { APPLY_DEADLINE, EMAIL, NEXT_COHORT, SOCIAL, applicationsOpen } from '../config'
+import { APPLY_DEADLINE, EMAIL, NEXT_COHORT, applicationsOpen } from '../config'
 import { COUNTRIES } from '../lib/countries'
 import { c } from '../content'
+import { Waiting } from './Waiting'
 import { submitRegistration, type Registration } from '../lib/register'
 
 const STORAGE = 'talaqai-registration-form'
@@ -50,23 +51,7 @@ function load(): Registration {
 }
 
 export default function Join() {
-  return applicationsOpen() ? <Form /> : <Closed />
-}
-
-function Closed() {
-  const j = c.join
-  return (
-    <section className="join wrap closed">
-      <h1>{j.closedTitle}</h1>
-      <p>{j.closedBody}</p>
-      <a className="btn" data-cta href={`mailto:${EMAIL}?subject=${encodeURIComponent(j.closedSubject)}`}>{j.closedCta}</a>
-      <ul className="closed-links">
-        <li><a href={`mailto:${EMAIL}`} dir="ltr">{EMAIL}</a></li>
-        {SOCIAL.map((s) => <li key={s.name}><a href={s.href} target="_blank" rel="noreferrer">{s.name}</a></li>)}
-        <li><Link to="/">{j.back}</Link></li>
-      </ul>
-    </section>
-  )
+  return applicationsOpen() ? <Form /> : <Waiting />
 }
 
 function Form() {
@@ -220,7 +205,7 @@ function Form() {
               {text('email', 'email', 'email')}
               {select('country', COUNTRIES.map(([name]) => [name, name]))}
               {text('city', 'text', 'address-level2')}
-              {field('phone', <div className="phone" dir="ltr"><b>{dial}</b><input type="tel" autoComplete="tel-national" {...props('phone')} /></div>)}
+              {field('phone', <div className="phone" dir="ltr">{dial !== '+' && <b>{dial}</b>}<input type="tel" autoComplete="tel-national" {...props('phone')} /></div>)}
               {text('currentSchool', 'text', 'organization')}
               {select('grade', Object.entries(j.grades))}
             </>

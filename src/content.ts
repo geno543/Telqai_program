@@ -7,12 +7,7 @@ export const c = {
   hero: {
     title: 'Build an agent that does the work',
     body: 'Telqai is a free live course, taught in Arabic. In four weeks, high school and university students learn n8n and AI agents by building automations that run.',
-    alt: 'The Telqai logo at work. A customer message enters the letter T, passes the model, the memory and the tools, and leaves as a reply.',
-    message: 'Do you have these in 42?',
-    messageFrom: 'Customer, 3:12 am',
-    ports: [['Model', 'understands the question'], ['Memory', 'knows who is asking'], ['Tools', 'checks the stock sheet']],
-    reply: 'Yes, two pairs left. Shall I hold one for you?',
-    replyFrom: 'Your agent, 3:12 am',
+    alt: 'The Telqai letter T in solid indigo metal, with cyan light running through it.',
   },
 
   tryit: {
@@ -68,7 +63,7 @@ export const c = {
   },
 
   // the parts between asterisks carry the figures
-  numbers: '*Two cohorts* done, and a third is in class now. Around *200 students* from at least *5 Arab countries*, and none of them paid for the course.',
+  numbers: '*Two cohorts* done, and the third is next. Around *200 students* from at least *5 Arab countries*, and none of them paid for the course.',
 
   syllabus: { title: 'Four weeks, step by step', body: 'It starts with what an agent is, and ends with a business that runs on one.', week: 'Week', project: 'You build' },
   sessions: [
@@ -98,7 +93,7 @@ export const c = {
     title: 'Who makes it free',
     make: 'Gives every Telqai student a free account on its automation platform.',
     clubName: 'STEM Computer Science Club',
-    club: 'The student club that runs the course.',
+    club: 'Student club.',
     sponsorTitle: 'Want to back the next cohort?',
     sponsorBody: 'Tell us how you would like to help. We will write back with what the next group of students needs.',
     sponsorCta: 'Write to us',
@@ -107,20 +102,34 @@ export const c = {
   contact: {
     title: 'Ask us anything',
     body: 'Students, parents, schools, sponsors. We read every message.',
-    as: 'I am a', roles: ['Student', 'Parent or teacher', 'Sponsor or partner', 'Something else'],
-    first: 'First name', last: 'Last name', email: 'Email', phone: 'Phone (optional)', message: 'Message',
-    send: 'Send', sending: 'Sending', ok: 'Got it. We will reply to your email.', fail: 'It did not go through. Please email us at',
+    as: 'Who is writing?',
+    roles: [
+      { value: 'Student', label: 'Student', example: 'When does the next cohort start? I have never written code before.' },
+      { value: 'Parent or teacher', label: 'Parent or teacher', example: 'My daughter is in grade 10. Is the course right for her?' },
+      { value: 'Sponsor or partner', label: 'Sponsor', example: 'We would like to support the next cohort. What do you need?' },
+      { value: 'Something else', label: 'Someone else', example: 'Hi Telqai,' },
+    ],
+    first: 'First name', last: 'Last name', email: 'Email', phone: 'Phone (optional)', message: 'Your message',
+    send: 'Send', sending: 'Sending', ok: 'Got it. We will reply to your email.', another: 'Write another message', fail: 'It did not go through. Please email us at',
     required: 'This one is empty', badEmail: 'This email looks incomplete',
   },
 
-  footer: { run: 'A free course by the STEM Computer Science Club.', follow: 'Follow us' },
+  footer: { run: 'A free live course in AI agents, taught in Arabic.', follow: 'Follow us' },
+
+  waiting: {
+    title: 'Cohort three is next',
+    body: 'This is the email you will get when applications open. Put your address on it.',
+    more: 'See what you will learn',
+    to: 'To', placeholder: 'your email',
+    subjectLabel: 'Subject', subject: 'You can apply now',
+    lines: ['Hi,', 'Applications for Telqai’s third cohort are open.', 'It is four weeks, live, in Arabic, and free. The form takes around twenty minutes.', 'See you in class,', 'Telqai'],
+    send: 'Send me this when it opens', sending: 'Saving your address',
+    bad: 'This email looks incomplete', fail: 'It did not go through. Please email us at',
+    ok: 'Your address is on it. It goes out when cohort three opens.',
+  },
 
   join: {
     title: 'Apply to cohort',
-    closedTitle: 'Cohort four is not open yet',
-    closedBody: 'The third cohort is in class now. Leave us a note and we will write to you when applications open. New dates also go on our pages.',
-    closedCta: 'Tell me when it opens',
-    closedSubject: 'Tell me when cohort four opens',
     back: 'Back to the course',
     until: 'Open until',
     intro: 'Four short parts, around twenty minutes. What you type is saved on this device until you send it.',

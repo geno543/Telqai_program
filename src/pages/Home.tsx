@@ -7,6 +7,6 @@ import { Hero } from '../components/Hero'
 import { Workflow } from '../components/Workflow'
 
 export function Home() {
-  useEffect(() => { if (location.hash) document.querySelector(location.hash)?.scrollIntoView() }, [])
+  useEffect(() => { if (location.hash) document.querySelector(location.hash)?.scrollIntoView({ behavior: 'instant' }) }, [])
   return <><Hero /><Workflow /><Build /><Numbers /><Curriculum /><Facts /><Partners /><Contact /></>
 }

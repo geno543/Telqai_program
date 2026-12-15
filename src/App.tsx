@@ -16,7 +16,7 @@ export default function App() {
     <>
       <Header />
       <main id="content">
-        <Suspense fallback={<div className="waiting" />}>
+        <Suspense fallback={<div className="loading" />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/join" element={<Join />} />

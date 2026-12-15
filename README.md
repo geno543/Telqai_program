@@ -33,4 +33,4 @@ When `APPLY_DEADLINE` is in the past, `/join` says that applications are closed.
 
 ## Built with
 
-React, TypeScript, Vite, three.js and plain CSS. The typeface is Alexandria, served from the site itself. Motion stops for visitors who ask their device for less of it.
+React, TypeScript, Vite and plain CSS. The letter on the first screen is a Blender render (`art/telqai-mark.blend`); `src/light.ts` runs the light through it. The typeface is Alexandria, served from the site itself. Motion stops for visitors who ask their device for less of it.

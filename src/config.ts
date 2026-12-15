@@ -1,6 +1,6 @@
 /** Change these two values to open applications for the next cohort. */
 export const APPLY_DEADLINE = '2026-07-10T23:59:59+02:00'
-export const NEXT_COHORT = 4
+export const NEXT_COHORT = 3
 
 export const applicationsOpen = () => Date.now() < new Date(APPLY_DEADLINE).getTime()
 
